@@ -1,0 +1,33 @@
+C:\Users\Acer\Desktop\Azeez Archieve\eq52-superfluid\eq52-superfluid-counterflow\src\baseline_reg.py:61: RuntimeWarning: overflow encountered in exp
+  Fg = np.exp(self.logF(c, GRID))
+inv_p4_full_ntrue2.8_seed0               lam=1e-07 baseline max=  0.3% rms= 0.1% n=2.800 | PINN max=  7.9%
+C:\Users\Acer\Desktop\Azeez Archieve\eq52-superfluid\eq52-superfluid-counterflow\src\baseline_reg.py:62: RuntimeWarning: divide by zero encountered in divide
+  Gg = np.concatenate([[0.0], np.cumsum(0.5 * (1 / Fg[1:] + 1 / Fg[:-1]) * np.diff(GRID))])
+C:\Users\Acer\Desktop\Azeez Archieve\eq52-superfluid\eq52-superfluid-counterflow\src\baseline_reg.py:62: RuntimeWarning: overflow encountered in divide
+  Gg = np.concatenate([[0.0], np.cumsum(0.5 * (1 / Fg[1:] + 1 / Fg[:-1]) * np.diff(GRID))])
+C:\Users\Acer\Desktop\Azeez Archieve\eq52-superfluid\eq52-superfluid-counterflow\src\baseline_reg.py:62: RuntimeWarning: overflow encountered in add
+  Gg = np.concatenate([[0.0], np.cumsum(0.5 * (1 / Fg[1:] + 1 / Fg[:-1]) * np.diff(GRID))])
+inv_p4_full_ntrue2.8_seed1               lam=1e-05 baseline max=  0.3% rms= 0.1% n=2.800 | PINN max=  9.1%
+inv_p4_full_ntrue2.8_seed2               lam=1e-07 baseline max=  0.3% rms= 0.1% n=2.800 | PINN max=  9.0%
+inv_p4_full_ntrue2.8_seed3               lam=1e-06 baseline max=  0.3% rms= 0.1% n=2.800 | PINN max=  8.6%
+inv_p4_full_ntrue2.8_seed4               lam=1e-05 baseline max=  0.3% rms= 0.1% n=2.800 | PINN max= 10.2%
+inv_p4_full_ntrue3.0_seed0               lam=1e-06 baseline max=  0.4% rms= 0.1% n=3.000 | PINN max=  9.0%
+inv_p4_full_ntrue3.0_seed1               lam=1e-05 baseline max=  0.4% rms= 0.1% n=3.000 | PINN max=  8.9%
+inv_p4_full_ntrue3.0_seed2               lam=1e-07 baseline max=  0.4% rms= 0.1% n=3.000 | PINN max=  9.1%
+inv_p4_full_ntrue3.0_seed3               lam=1e-07 baseline max=  0.4% rms= 0.1% n=3.000 | PINN max=  8.8%
+inv_p4_full_ntrue3.0_seed4               lam=1e-04 baseline max=  0.5% rms= 0.1% n=3.000 | PINN max=  9.1%
+inv_p4_full_ntrue3.2_seed0               lam=1e-07 baseline max=  0.4% rms= 0.1% n=3.200 | PINN max=  9.0%
+inv_p4_full_ntrue3.2_seed1               lam=1e-07 baseline max=  0.4% rms= 0.1% n=3.200 | PINN max=  9.2%
+inv_p4_full_ntrue3.2_seed2               lam=1e-05 baseline max=  0.4% rms= 0.1% n=3.200 | PINN max=  9.1%
+inv_p4_full_ntrue3.2_seed3               lam=1e-05 baseline max=  0.4% rms= 0.1% n=3.200 | PINN max=  9.2%
+inv_p4_full_ntrue3.2_seed4               lam=1e-05 baseline max=  0.4% rms= 0.1% n=3.200 | PINN max=  9.4%
+inv_p4_full_ntrue3.4_seed0               lam=1e-05 baseline max=  0.4% rms= 0.0% n=3.400 | PINN max=  9.2%
+inv_p4_full_ntrue3.4_seed1               lam=1e-05 baseline max=  0.4% rms= 0.0% n=3.400 | PINN max=  9.6%
+inv_p4_full_ntrue3.4_seed2               lam=1e-05 baseline max=  0.4% rms= 0.0% n=3.400 | PINN max=  9.3%
+inv_p4_full_ntrue3.4_seed3               lam=1e-07 baseline max=  0.4% rms= 0.0% n=3.400 | PINN max=  8.5%
+inv_p4_full_ntrue3.4_seed4               lam=1e-07 baseline max=  0.4% rms= 0.0% n=3.400 | PINN max=  9.6%
+inv_p4_full_ntrue3.6_seed0               lam=1e-04 baseline max=  0.6% rms= 0.1% n=3.600 | PINN max=  9.3%
+inv_p4_full_ntrue3.6_seed1               lam=1e-06 baseline max=  0.3% rms= 0.0% n=3.600 | PINN max=  9.4%
+inv_p4_full_ntrue3.6_seed2               lam=1e-05 baseline max=  0.4% rms= 0.0% n=3.600 | PINN max=  9.4%
+inv_p4_full_ntrue3.6_seed3               lam=1e-04 baseline max=  0.6% rms= 0.1% n=3.600 | PINN max=  8.9%
+inv_p4_full_ntrue3.6_seed4               lam=1e-05 baseline max=  0.4% rms= 0.0% n=3.600 | PINN max=  9.5%

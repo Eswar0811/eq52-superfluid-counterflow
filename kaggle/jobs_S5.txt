@@ -1,0 +1,17 @@
+# S5 - transient sweep PINN (new experiment). 1bath ~20 min, 4bath ~60 min per run
+../results/transient/pinn_1bath_te30_p0_m8_scalar_seed0.json | python transient_inverse.py pinn 1bath 30 0 8 0
+../results/transient/pinn_1bath_te30_p1_m8_scalar_seed0.json | python transient_inverse.py pinn 1bath 30 1 8 0
+../results/transient/pinn_1bath_te30_p1_m8_scalar_seed1.json | python transient_inverse.py pinn 1bath 30 1 8 1
+../results/transient/pinn_1bath_te30_p1_m8_scalar_seed2.json | python transient_inverse.py pinn 1bath 30 1 8 2
+../results/transient/pinn_1bath_te10_p1_m8_scalar_seed0.json | python transient_inverse.py pinn 1bath 10 1 8 0
+../results/transient/pinn_1bath_te10_p1_m8_scalar_seed1.json | python transient_inverse.py pinn 1bath 10 1 8 1
+../results/transient/pinn_1bath_te10_p1_m8_scalar_seed2.json | python transient_inverse.py pinn 1bath 10 1 8 2
+../results/transient/pinn_1bath_te3_p1_m8_scalar_seed0.json | python transient_inverse.py pinn 1bath 3 1 8 0
+../results/transient/pinn_1bath_te3_p1_m8_scalar_seed1.json | python transient_inverse.py pinn 1bath 3 1 8 1
+../results/transient/pinn_1bath_te3_p1_m8_scalar_seed2.json | python transient_inverse.py pinn 1bath 3 1 8 2
+../results/transient/pinn_4bath_te30_p1_m8_scalar_seed0.json | python transient_inverse.py pinn 4bath 30 1 8 0
+../results/transient/pinn_4bath_te30_p1_m8_scalar_seed1.json | python transient_inverse.py pinn 4bath 30 1 8 1
+../results/transient/pinn_4bath_te30_p1_m8_scalar_seed2.json | python transient_inverse.py pinn 4bath 30 1 8 2
+../results/transient/pinn_4bath_te10_p1_m8_scalar_seed0.json | python transient_inverse.py pinn 4bath 10 1 8 0
+../results/transient/pinn_4bath_te10_p1_m8_scalar_seed1.json | python transient_inverse.py pinn 4bath 10 1 8 1
+../results/transient/pinn_4bath_te10_p1_m8_scalar_seed2.json | python transient_inverse.py pinn 4bath 10 1 8 2

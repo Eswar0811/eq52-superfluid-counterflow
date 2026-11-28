@@ -1,0 +1,23 @@
+# S2 - Step 2b: curvature weight at the S1 winner (EDIT W below), + PINN hot-edge floor diagnostic
+# replace W=300 by the S1 winner before running
+../results/inv_p5_noise1_m8_tw300_c1e-05_seed100.json | python inverse.py p5_noise1_m8 100 '{"w_res":300,"w_curv":1e-05}' _tw300_c1e-05
+../results/inv_p5_noise1_m8_tw300_c1e-05_seed101.json | python inverse.py p5_noise1_m8 101 '{"w_res":300,"w_curv":1e-05}' _tw300_c1e-05
+../results/inv_p5_noise1_m8_tw300_c1e-05_seed102.json | python inverse.py p5_noise1_m8 102 '{"w_res":300,"w_curv":1e-05}' _tw300_c1e-05
+../results/inv_p5_noise1_m8_tw300_c0.001_seed100.json | python inverse.py p5_noise1_m8 100 '{"w_res":300,"w_curv":0.001}' _tw300_c0.001
+../results/inv_p5_noise1_m8_tw300_c0.001_seed101.json | python inverse.py p5_noise1_m8 101 '{"w_res":300,"w_curv":0.001}' _tw300_c0.001
+../results/inv_p5_noise1_m8_tw300_c0.001_seed102.json | python inverse.py p5_noise1_m8 102 '{"w_res":300,"w_curv":0.001}' _tw300_c0.001
+../results/inv_p5_noise3_m8_tw300_c1e-05_seed100.json | python inverse.py p5_noise3_m8 100 '{"w_res":300,"w_curv":1e-05}' _tw300_c1e-05
+../results/inv_p5_noise3_m8_tw300_c1e-05_seed101.json | python inverse.py p5_noise3_m8 101 '{"w_res":300,"w_curv":1e-05}' _tw300_c1e-05
+../results/inv_p5_noise3_m8_tw300_c1e-05_seed102.json | python inverse.py p5_noise3_m8 102 '{"w_res":300,"w_curv":1e-05}' _tw300_c1e-05
+../results/inv_p5_noise3_m8_tw300_c0.001_seed100.json | python inverse.py p5_noise3_m8 100 '{"w_res":300,"w_curv":0.001}' _tw300_c0.001
+../results/inv_p5_noise3_m8_tw300_c0.001_seed101.json | python inverse.py p5_noise3_m8 101 '{"w_res":300,"w_curv":0.001}' _tw300_c0.001
+../results/inv_p5_noise3_m8_tw300_c0.001_seed102.json | python inverse.py p5_noise3_m8 102 '{"w_res":300,"w_curv":0.001}' _tw300_c0.001
+../results/inv_p3_full_diag_wc0_seed0.json | python inverse.py p3_full 0 '{"w_curv":0.0}' _diag_wc0
+../results/inv_p3_full_diag_wc0_seed1.json | python inverse.py p3_full 1 '{"w_curv":0.0}' _diag_wc0
+../results/inv_p3_full_diag_wc0_seed2.json | python inverse.py p3_full 2 '{"w_curv":0.0}' _diag_wc0
+../results/inv_p3_full_diag_wr100_seed0.json | python inverse.py p3_full 0 '{"w_res":100.0}' _diag_wr100
+../results/inv_p3_full_diag_wr100_seed1.json | python inverse.py p3_full 1 '{"w_res":100.0}' _diag_wr100
+../results/inv_p3_full_diag_wr100_seed2.json | python inverse.py p3_full 2 '{"w_res":100.0}' _diag_wr100
+../results/inv_p3_full_diag_hot96_seed0.json | python inverse.py p3_full 0 '{"n_hot":96}' _diag_hot96
+../results/inv_p3_full_diag_hot96_seed1.json | python inverse.py p3_full 1 '{"n_hot":96}' _diag_hot96
+../results/inv_p3_full_diag_hot96_seed2.json | python inverse.py p3_full 2 '{"n_hot":96}' _diag_hot96

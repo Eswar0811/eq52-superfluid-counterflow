@@ -1,0 +1,6 @@
+# S3 - Phase 1 near-miss: load ramp vs longer L-BFGS vs original, failing case Tb1.70_high only
+../results/phase1ramp_ramp_seed2.json | python phase1_ramp.py 2 ramp
+../results/phase1ramp_ramp_seed4.json | python phase1_ramp.py 4 ramp
+../results/phase1ramp_base_seed4.json | python phase1_ramp.py 4 base
+../results/phase1ramp_long_seed2.json | python phase1_ramp.py 2 long
+../results/phase1ramp_long_seed4.json | python phase1_ramp.py 4 long

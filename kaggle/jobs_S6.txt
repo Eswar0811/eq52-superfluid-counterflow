@@ -1,0 +1,7 @@
+# S6 - transient PDE-constrained classical baseline (FV solver in the loop), ~1-1.5 h per 1bath run
+../results/transient/pde_1bath_te30_p1_m8_scalar_seed0.json | python transient_inverse.py pde 1bath 30 1 8 0
+../results/transient/pde_1bath_te30_p1_m8_scalar_seed1.json | python transient_inverse.py pde 1bath 30 1 8 1
+../results/transient/pde_1bath_te30_p1_m8_scalar_seed2.json | python transient_inverse.py pde 1bath 30 1 8 2
+../results/transient/pde_1bath_te10_p1_m8_scalar_seed0.json | python transient_inverse.py pde 1bath 10 1 8 0
+../results/transient/pde_1bath_te10_p1_m8_scalar_seed1.json | python transient_inverse.py pde 1bath 10 1 8 1
+../results/transient/pde_1bath_te10_p1_m8_scalar_seed2.json | python transient_inverse.py pde 1bath 10 1 8 2

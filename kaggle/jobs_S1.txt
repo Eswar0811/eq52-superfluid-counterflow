@@ -1,0 +1,25 @@
+# S1 - Step 2a: PINN physics weight w_res tuned on HELD-OUT seeds 100-102 (never 0-4). ~24 runs x ~19 min
+../results/inv_p5_noise1_m8_tw30_seed100.json | python inverse.py p5_noise1_m8 100 '{"w_res":30}' _tw30
+../results/inv_p5_noise1_m8_tw30_seed101.json | python inverse.py p5_noise1_m8 101 '{"w_res":30}' _tw30
+../results/inv_p5_noise1_m8_tw30_seed102.json | python inverse.py p5_noise1_m8 102 '{"w_res":30}' _tw30
+../results/inv_p5_noise1_m8_tw100_seed100.json | python inverse.py p5_noise1_m8 100 '{"w_res":100}' _tw100
+../results/inv_p5_noise1_m8_tw100_seed101.json | python inverse.py p5_noise1_m8 101 '{"w_res":100}' _tw100
+../results/inv_p5_noise1_m8_tw100_seed102.json | python inverse.py p5_noise1_m8 102 '{"w_res":100}' _tw100
+../results/inv_p5_noise1_m8_tw300_seed100.json | python inverse.py p5_noise1_m8 100 '{"w_res":300}' _tw300
+../results/inv_p5_noise1_m8_tw300_seed101.json | python inverse.py p5_noise1_m8 101 '{"w_res":300}' _tw300
+../results/inv_p5_noise1_m8_tw300_seed102.json | python inverse.py p5_noise1_m8 102 '{"w_res":300}' _tw300
+../results/inv_p5_noise1_m8_tw1000_seed100.json | python inverse.py p5_noise1_m8 100 '{"w_res":1000}' _tw1000
+../results/inv_p5_noise1_m8_tw1000_seed101.json | python inverse.py p5_noise1_m8 101 '{"w_res":1000}' _tw1000
+../results/inv_p5_noise1_m8_tw1000_seed102.json | python inverse.py p5_noise1_m8 102 '{"w_res":1000}' _tw1000
+../results/inv_p5_noise3_m8_tw30_seed100.json | python inverse.py p5_noise3_m8 100 '{"w_res":30}' _tw30
+../results/inv_p5_noise3_m8_tw30_seed101.json | python inverse.py p5_noise3_m8 101 '{"w_res":30}' _tw30
+../results/inv_p5_noise3_m8_tw30_seed102.json | python inverse.py p5_noise3_m8 102 '{"w_res":30}' _tw30
+../results/inv_p5_noise3_m8_tw100_seed100.json | python inverse.py p5_noise3_m8 100 '{"w_res":100}' _tw100
+../results/inv_p5_noise3_m8_tw100_seed101.json | python inverse.py p5_noise3_m8 101 '{"w_res":100}' _tw100
+../results/inv_p5_noise3_m8_tw100_seed102.json | python inverse.py p5_noise3_m8 102 '{"w_res":100}' _tw100
+../results/inv_p5_noise3_m8_tw300_seed100.json | python inverse.py p5_noise3_m8 100 '{"w_res":300}' _tw300
+../results/inv_p5_noise3_m8_tw300_seed101.json | python inverse.py p5_noise3_m8 101 '{"w_res":300}' _tw300
+../results/inv_p5_noise3_m8_tw300_seed102.json | python inverse.py p5_noise3_m8 102 '{"w_res":300}' _tw300
+../results/inv_p5_noise3_m8_tw1000_seed100.json | python inverse.py p5_noise3_m8 100 '{"w_res":1000}' _tw1000
+../results/inv_p5_noise3_m8_tw1000_seed101.json | python inverse.py p5_noise3_m8 101 '{"w_res":1000}' _tw1000
+../results/inv_p5_noise3_m8_tw1000_seed102.json | python inverse.py p5_noise3_m8 102 '{"w_res":1000}' _tw1000

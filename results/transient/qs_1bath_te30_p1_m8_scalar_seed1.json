@@ -1,0 +1,26 @@
+{
+  "F_maxrel_band": 0.2700695130911419,
+  "F_rmsrel_band": 0.10297750520754934,
+  "F_pass_10pct": false,
+  "F_maxrel_covered": 0.2700695130911419,
+  "covered_band_K": [
+    1.7,
+    2.1
+  ],
+  "n_recovered": 3.216992621331457,
+  "lam": 0.0001,
+  "method": "qs",
+  "design": "1bath",
+  "t_end": 30.0,
+  "noise": 0.01,
+  "m": 8,
+  "n_mode": "scalar",
+  "seed": 1,
+  "n_true": 3.4,
+  "peak_T_K": [
+    2.134641599943823
+  ],
+  "n_data": 328,
+  "time_s": 10.150089263916016,
+  "iter_scale": 1.0
+}

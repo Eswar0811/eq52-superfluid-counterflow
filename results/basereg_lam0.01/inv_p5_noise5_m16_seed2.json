@@ -1,0 +1,16 @@
+{
+  "file": "inv_p5_noise5_m16_seed2",
+  "method": "spline+curvature, lambda by FIXED 0.01 (chosen on held-out tuning seeds)",
+  "K": 12,
+  "lam": 0.01,
+  "cv_scores": [],
+  "noise": 0.05,
+  "m": 16,
+  "n_mode": "scalar",
+  "n_recovered": 3.3453811971702976,
+  "F_maxrel_band": 0.21857684143762626,
+  "F_rmsrel_band": 0.07016350873103698,
+  "F_pass_10pct": false,
+  "pinn_F_maxrel_band": 0.19766429448444423,
+  "pinn_n_recovered": 3.2892986126513803
+}

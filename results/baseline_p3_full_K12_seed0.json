@@ -1,0 +1,74 @@
+{
+ "config": "p3_full",
+ "seed": 0,
+ "K": 12,
+ "n_starts": 10,
+ "noise": 0.0,
+ "n_mode": "fixed",
+ "n_true": 3.4,
+ "n_recovered": 3.4,
+ "cost": 5.081727007872411e-09,
+ "F_maxrel_band": 0.008163606913801994,
+ "F_rmsrel_band": 0.0008102616992240607,
+ "F_maxrel_inner": 0.00031597265352498947,
+ "F_pass_10pct": true,
+ "starts": [
+  {
+   "cost": 5.0817270409700765e-09,
+   "n": null,
+   "nfev": 21
+  },
+  {
+   "cost": 5.081727113738538e-09,
+   "n": null,
+   "nfev": 14
+  },
+  {
+   "cost": 5.081727068365495e-09,
+   "n": null,
+   "nfev": 19
+  },
+  {
+   "cost": 5.081727054757913e-09,
+   "n": null,
+   "nfev": 19
+  },
+  {
+   "cost": 5.081727121094811e-09,
+   "n": null,
+   "nfev": 34
+  },
+  {
+   "cost": 5.081727049901013e-09,
+   "n": null,
+   "nfev": 20
+  },
+  {
+   "cost": 5.081727211531731e-09,
+   "n": null,
+   "nfev": 17
+  },
+  {
+   "cost": 5.0817274433531286e-09,
+   "n": null,
+   "nfev": 24
+  },
+  {
+   "cost": 5.081727031336418e-09,
+   "n": null,
+   "nfev": 43
+  },
+  {
+   "cost": 5.081727007872411e-09,
+   "n": null,
+   "nfev": 29
+  }
+ ],
+ "seconds": 0.7,
+ "pinn": {
+  "F_maxrel_band": 0.0912231042951857,
+  "F_rmsrel_band": 0.030373623839829673,
+  "F_maxrel_inner": 0.08092869017089804,
+  "n_recovered": null
+ }
+}

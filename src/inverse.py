@@ -41,6 +41,38 @@ def n_fun_true(th):
     return 3.25 + 0.30 * (T - 1.7) / 0.4
 
 
+def n_fun_dip(th):
+    """Non-monotone test exponent (NEXT-STEPS Step 5.3): 3.4 with a 0.2-deep dip centred at 1.9 K."""
+    T = he2.T_of_theta(th)
+    return 3.4 - 0.2 * np.exp(-((T - 1.9) / 0.06) ** 2)
+
+
+TRUTHS = {"function": n_fun_true, "ramp": n_fun_true, "dip": n_fun_dip}
+TRUTH_LABEL = {"function": "3.25->3.55 linear in T", "ramp": "3.25->3.55 linear in T",
+               "dip": "3.4 - 0.2 exp(-((T-1.9)/0.06)^2)"}
+
+
+def natural_spline(knots, c):
+    """Natural cubic spline through (knots, c) for torch; c is a tensor of knot values. Constant outside."""
+    t = np.asarray(knots, dtype=float)
+    m, h = len(t), np.diff(t)
+    A, Rm = np.zeros((m, m)), np.zeros((m, m))
+    A[0, 0] = A[-1, -1] = 1.0
+    for i in range(1, m - 1):
+        A[i, i - 1:i + 2] = h[i - 1], 2 * (h[i - 1] + h[i]), h[i]
+        Rm[i, i - 1:i + 2] = 6 / h[i - 1], -6 / h[i - 1] - 6 / h[i], 6 / h[i]
+    Mmat, tt, hh = torch.tensor(np.linalg.solve(A, Rm)), torch.tensor(t), torch.tensor(h)
+
+    def f(th):
+        x = th.clamp(float(t[0]), float(t[-1]))
+        M = Mmat @ c                                    # second derivatives at the knots
+        i = torch.clamp(torch.bucketize(x.detach(), tt[1:-1]), 0, m - 2)
+        hi = hh[i]
+        a, b = (tt[i + 1] - x) / hi, (x - tt[i]) / hi
+        return a * c[i] + b * c[i + 1] + ((a ** 3 - a) * M[i] + (b ** 3 - b) * M[i + 1]) * hi ** 2 / 6
+    return f
+
+
 def _qmax(th_b, n_true):
     if callable(n_true):  # bisection on load using the ODE solution
         lo, hi = 0.0, 2.0
@@ -55,14 +87,14 @@ def _qmax(th_b, n_true):
     return he2.qhat_max(th_b, TOP, n_true)
 
 
-def design(name, n_true):
+def design(name, n_true, n_loads=None):
     """List of (theta_b, qhat) profiles."""
-    if name == "full":  # 4 baths x 5 loads, each bath spanning one decade of load
+    if name == "full":  # 4 baths x n_loads (default 5) loads, each bath spanning one decade of load
         out = []
         for Tb in BATHS:
             th_b = he2.theta_of_T(Tb)
             qm = _qmax(th_b, n_true)
-            out += [(th_b, qm * f) for f in np.logspace(-1, 0, DEFAULTS["n_loads"])]
+            out += [(th_b, qm * f) for f in np.logspace(-1, 0, n_loads or DEFAULTS["n_loads"])]
         return out
     if name == "single_load_all_baths":  # one common load (the largest the 2.0 K bath tolerates)
         q = _qmax(he2.theta_of_T(BATHS[-1]), n_true)
@@ -98,6 +130,9 @@ CONFIGS = {
 for p_ in (1, 3, 5):   # Phase 5: noise x sensor sparsity, exponent trainable
     for m_ in (4, 8, 16):
         CONFIGS[f"p5_noise{p_}_m{m_}"] = dict(design="full", n_mode="scalar", noise=p_ / 100, m=m_)
+for tr_ in ("ramp", "dip"):   # NEXT-STEPS Step 5: 2D sweep (4 baths x 8 loads), low-order n(T) models
+    for nm_ in ("linear", "spline4"):
+        CONFIGS[f"s5_{tr_}_{nm_}"] = dict(design="full", n_loads=8, n_mode=nm_, n_true=tr_)
 
 DEFAULTS = dict(m=8, noise=0.0, n_true=N_TRUE, n_fixed=None, w_res=10.0, w_curv=None,
                 adam_iters=5000, lbfgs_iters=12000, n_col=64, n_hot=32, n_loads=5, T_top=2.15, wd_mode="sigma")
@@ -109,7 +144,7 @@ def run(name, seed, verbose=True, tag=""):
     explicit_w = "w_res" in OVERRIDES
     cfg = {**DEFAULTS, **CONFIGS[name]}
     TOP = he2.theta_of_T(cfg["T_top"])
-    n_true = n_fun_true if cfg["n_true"] == "function" else cfg["n_true"]
+    n_true = TRUTHS[cfg["n_true"]] if isinstance(cfg["n_true"], str) else cfg["n_true"]
     if cfg["noise"] > 0 and "w_res" not in CONFIGS[name] and not explicit_w:
         cfg["w_res"] = NOISY_W_RES
     if cfg["w_curv"] is None:
@@ -118,7 +153,7 @@ def run(name, seed, verbose=True, tag=""):
     torch.manual_seed(seed)
 
     # ---- synthetic data -------------------------------------------------------------------
-    prof = design(cfg["design"], n_true)
+    prof = design(cfg["design"], n_true, cfg["n_loads"])
     m, sig = cfg["m"], cfg["noise"]
     xs = np.arange(m) / m
     rows = []
@@ -154,6 +189,14 @@ def run(name, seed, verbose=True, tag=""):
         n0 = torch.nn.Parameter(torch.tensor(3.0))
         params += list(net_n.parameters()) + [n0]
         n_of = lambda th: n0 + 0.5 * torch.tanh(net_n(2 * th - 1))
+    elif cfg["n_mode"] == "linear":            # Step 5.2: n(theta) = a + b (2 theta - 1), init 3.0 flat
+        nab = torch.nn.Parameter(torch.tensor([3.0, 0.0]))
+        params.append(nab)
+        n_of = lambda th: nab[0] + nab[1] * (2 * th - 1)
+    elif cfg["n_mode"] == "spline4":           # Step 5.2: natural cubic spline, 4 knots 1.70 K .. T_top
+        n_knots = torch.nn.Parameter(torch.full((4,), 3.0))
+        params.append(n_knots)
+        n_of = natural_spline(np.linspace(BAND[0], TOP, 4), n_knots)
     else:
         n_of = lambda th: torch.tensor(cfg["n_fixed"])
 
@@ -195,15 +238,18 @@ def run(name, seed, verbose=True, tag=""):
                F_pass_10pct=bool(rel.max() < 0.10))
     if cfg["n_mode"] == "scalar":
         res["n_recovered"] = float(n_p[0])
-    if cfg["n_mode"] == "function":
-        nt = n_fun_true(thb)
+    nt = n_true(thb) if callable(n_true) else np.full_like(thb, float(n_true))
+    if callable(n_true) and cfg["n_mode"] != "fixed":
         res["n_fun_maxabs_err"] = float(np.abs(n_p - nt).max())
         res["n_fun_rms_err"] = float(np.sqrt(((n_p - nt) ** 2).mean()))
-    res["n_true"] = "3.25->3.55 linear in T" if callable(n_true) else n_true
+    if cfg["n_mode"] in ("linear", "spline4"):   # Step 5.3: does a wrong low-order n(T) show in the fit?
+        _, fin = loss_fn()
+        res["final_data_loss"], res["final_res_loss"] = fin["data"], fin["res"]
+    res["n_true"] = TRUTH_LABEL[cfg["n_true"]] if callable(n_true) else n_true
     print(json.dumps(res), flush=True)
     json.dump(res, open(f"../results/inv_{name}{tag}_seed{seed}.json", "w"), indent=2)
     np.savez(f"../results/inv_{name}{tag}_seed{seed}.npz", T=he2.T_of_theta(thb), F_pred=Fp, F_true=Ft, n_pred=n_p,
-             data=D.numpy())
+             n_true_curve=nt, data=D.numpy())
     return res
 
 

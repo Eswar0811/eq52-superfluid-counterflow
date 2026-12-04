@@ -15,6 +15,7 @@ Results are zipped to /kaggle/working/<jobs-name>_results.zip after EVERY job, s
 import argparse
 import os
 import shutil
+import signal
 import subprocess
 import sys
 import time
@@ -44,12 +45,18 @@ env = {**os.environ, "PINN_THREADS": a.threads, "OMP_NUM_THREADS": a.threads}
 if a.smoke:
     out, cmd = jobs[0]
     print("SMOKE:", cmd, flush=True)
-    p = subprocess.Popen(cmd, shell=True, cwd=src, env={**env, "ITER_SCALE": "0.01"})
+    # own process group, so the kill below also stops the python job, not just the shell
+    p = subprocess.Popen(cmd, shell=True, cwd=src, env={**env, "ITER_SCALE": "0.01"},
+                         start_new_session=hasattr(os, "killpg"))
     try:
         rc = p.wait(timeout=180)
         print(f"smoke: job finished, exit={rc}" + ("" if rc else f"  -> now DELETE {out} before the real run"), flush=True)
     except subprocess.TimeoutExpired:
-        p.kill()
+        if hasattr(os, "killpg"):
+            os.killpg(p.pid, signal.SIGKILL)
+        else:
+            p.kill()
+        p.wait()
         rc = 0
         print("smoke: job ran 3 min without crashing -> pipeline OK", flush=True)
     sys.exit(rc)

@@ -1,0 +1,16 @@
+{
+  "file": "inv_p4_full_ntrue2.8_noise1_seed2",
+  "method": "spline+curvature, lambda by FIXED 0.01 (chosen on held-out tuning seeds)",
+  "K": 12,
+  "lam": 0.01,
+  "cv_scores": [],
+  "noise": 0.01,
+  "m": 8,
+  "n_mode": "scalar",
+  "n_recovered": 2.812074460059272,
+  "F_maxrel_band": 0.10836539307194185,
+  "F_rmsrel_band": 0.03701757783481698,
+  "F_pass_10pct": false,
+  "pinn_F_maxrel_band": 0.0917568710011634,
+  "pinn_n_recovered": 2.7961966822183175
+}

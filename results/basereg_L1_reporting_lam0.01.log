@@ -1,0 +1,55 @@
+inv_p5_noise1_m16_seed0                  lam=1e-02 baseline max=  9.8% rms= 3.1% n=3.399 | PINN max= 11.2%
+inv_p5_noise1_m16_seed1                  lam=1e-02 baseline max= 13.7% rms= 4.4% n=3.440 | PINN max= 16.4%
+inv_p5_noise1_m16_seed2                  lam=1e-02 baseline max= 14.4% rms= 4.9% n=3.390 | PINN max= 13.0%
+inv_p5_noise1_m16_seed3                  lam=1e-02 baseline max= 13.4% rms= 4.1% n=3.397 | PINN max= 12.7%
+inv_p5_noise1_m16_seed4                  lam=1e-02 baseline max= 12.6% rms= 4.1% n=3.374 | PINN max= 10.9%
+inv_p5_noise1_m4_seed0                   lam=1e-02 baseline max= 20.3% rms= 7.8% n=3.430 | PINN max= 20.5%
+inv_p5_noise1_m4_seed1                   lam=1e-02 baseline max= 13.4% rms= 4.3% n=3.435 | PINN max= 16.0%
+inv_p5_noise1_m4_seed2                   lam=1e-02 baseline max= 14.9% rms= 5.4% n=3.415 | PINN max= 17.0%
+inv_p5_noise1_m4_seed3                   lam=1e-02 baseline max= 17.6% rms= 6.0% n=3.421 | PINN max= 15.2%
+inv_p5_noise1_m4_seed4                   lam=1e-02 baseline max= 12.3% rms= 4.3% n=3.423 | PINN max= 14.4%
+inv_p5_noise1_m8_nist_seed0              lam=1e-02 baseline max= 10.8% rms= 4.1% n=3.382 | PINN max= 13.1%
+inv_p5_noise1_m8_nist_seed1              lam=1e-02 baseline max= 10.9% rms= 4.2% n=3.464 | PINN max=  8.0%
+inv_p5_noise1_m8_nist_seed2              lam=1e-02 baseline max= 10.9% rms= 3.7% n=3.416 | PINN max=  9.6%
+inv_p5_noise1_m8_nist_seed3              lam=1e-02 baseline max= 20.1% rms= 7.5% n=3.443 | PINN max= 15.6%
+inv_p5_noise1_m8_nist_seed4              lam=1e-02 baseline max= 14.3% rms= 3.8% n=3.390 | PINN max= 13.1%
+inv_p5_noise1_m8_seed0                   lam=1e-02 baseline max= 10.3% rms= 4.0% n=3.381 | PINN max= 12.3%
+inv_p5_noise1_m8_seed1                   lam=1e-02 baseline max= 11.0% rms= 4.1% n=3.459 | PINN max=  7.7%
+inv_p5_noise1_m8_seed2                   lam=1e-02 baseline max= 10.7% rms= 3.7% n=3.415 | PINN max=  9.7%
+inv_p5_noise1_m8_seed3                   lam=1e-02 baseline max= 20.5% rms= 7.8% n=3.448 | PINN max= 16.4%
+inv_p5_noise1_m8_seed4                   lam=1e-02 baseline max= 14.0% rms= 3.8% n=3.388 | PINN max= 12.4%
+inv_p5_noise3_m16_seed0                  lam=1e-02 baseline max= 12.5% rms= 5.4% n=3.427 | PINN max= 17.1%
+inv_p5_noise3_m16_seed1                  lam=1e-02 baseline max= 22.2% rms= 8.5% n=3.534 | PINN max= 25.0%
+inv_p5_noise3_m16_seed2                  lam=1e-02 baseline max= 15.3% rms= 5.9% n=3.367 | PINN max= 10.9%
+inv_p5_noise3_m16_seed3                  lam=1e-02 baseline max= 13.9% rms= 4.4% n=3.428 | PINN max= 19.0%
+inv_p5_noise3_m16_seed4                  lam=1e-02 baseline max= 10.8% rms= 5.0% n=3.344 | PINN max= 13.6%
+inv_p5_noise3_m4_seed0                   lam=1e-02 baseline max= 27.0% rms=13.1% n=3.492 | PINN max= 33.3%
+inv_p5_noise3_m4_seed1                   lam=1e-02 baseline max= 18.8% rms= 8.3% n=3.523 | PINN max= 17.6%
+inv_p5_noise3_m4_seed2                   lam=1e-02 baseline max= 27.1% rms=10.8% n=3.435 | PINN max= 28.8%
+inv_p5_noise3_m4_seed3                   lam=1e-02 baseline max= 24.1% rms=10.4% n=3.510 | PINN max= 14.4%
+inv_p5_noise3_m4_seed4                   lam=1e-02 baseline max= 15.5% rms= 6.3% n=3.452 | PINN max= 13.8%
+inv_p5_noise3_m8_nist_seed0              lam=1e-02 baseline max= 16.3% rms= 4.7% n=3.395 | PINN max= 18.5%
+inv_p5_noise3_m8_nist_seed1              lam=1e-02 baseline max= 28.5% rms=13.4% n=3.669 | PINN max= 31.5%
+inv_p5_noise3_m8_nist_seed2              lam=1e-02 baseline max= 13.0% rms= 6.0% n=3.508 | PINN max= 17.2%
+inv_p5_noise3_m8_nist_seed3              lam=1e-02 baseline max= 27.2% rms=10.6% n=3.576 | PINN max= 19.4%
+inv_p5_noise3_m8_nist_seed4              lam=1e-02 baseline max= 18.4% rms= 5.8% n=3.386 | PINN max= 25.6%
+inv_p5_noise3_m8_seed0                   lam=1e-02 baseline max= 16.6% rms= 4.3% n=3.391 | PINN max= 19.0%
+inv_p5_noise3_m8_seed1                   lam=1e-02 baseline max= 29.8% rms=13.0% n=3.656 | PINN max= 32.5%
+inv_p5_noise3_m8_seed2                   lam=1e-02 baseline max= 12.9% rms= 5.8% n=3.501 | PINN max= 17.5%
+inv_p5_noise3_m8_seed3                   lam=1e-02 baseline max= 23.9% rms= 9.1% n=3.528 | PINN max= 19.9%
+inv_p5_noise3_m8_seed4                   lam=1e-02 baseline max= 16.9% rms= 5.1% n=3.383 | PINN max= 24.9%
+inv_p5_noise5_m16_seed0                  lam=1e-02 baseline max= 25.8% rms=10.7% n=3.462 | PINN max= 26.4%
+inv_p5_noise5_m16_seed1                  lam=1e-02 baseline max= 30.4% rms=12.3% n=3.610 | PINN max= 30.3%
+inv_p5_noise5_m16_seed2                  lam=1e-02 baseline max= 21.9% rms= 7.0% n=3.345 | PINN max= 19.8%
+inv_p5_noise5_m16_seed3                  lam=1e-02 baseline max= 23.3% rms= 5.9% n=3.410 | PINN max= 41.8%
+inv_p5_noise5_m16_seed4                  lam=1e-02 baseline max= 15.0% rms= 6.5% n=3.307 | PINN max= 28.6%
+inv_p5_noise5_m4_seed0                   lam=1e-02 baseline max= 30.9% rms=14.4% n=3.520 | PINN max= 34.1%
+inv_p5_noise5_m4_seed1                   lam=1e-02 baseline max= 29.0% rms=13.4% n=3.629 | PINN max= 25.3%
+inv_p5_noise5_m4_seed2                   lam=1e-02 baseline max= 32.1% rms=13.1% n=3.411 | PINN max= 29.5%
+inv_p5_noise5_m4_seed3                   lam=1e-02 baseline max= 36.2% rms=17.2% n=3.628 | PINN max= 22.5%
+inv_p5_noise5_m4_seed4                   lam=1e-02 baseline max= 30.0% rms=11.0% n=3.524 | PINN max= 22.5%
+inv_p5_noise5_m8_seed0                   lam=1e-02 baseline max= 28.7% rms= 7.3% n=3.422 | PINN max= 31.8%
+inv_p5_noise5_m8_seed1                   lam=1e-02 baseline max= 42.4% rms=22.5% n=3.893 | PINN max= 41.6%
+inv_p5_noise5_m8_seed2                   lam=1e-02 baseline max= 21.0% rms= 9.6% n=3.596 | PINN max= 27.2%
+inv_p5_noise5_m8_seed3                   lam=1e-02 baseline max= 36.2% rms=16.2% n=3.770 | PINN max= 24.3%
+inv_p5_noise5_m8_seed4                   lam=1e-02 baseline max= 34.9% rms= 9.9% n=3.364 | PINN max= 40.4%

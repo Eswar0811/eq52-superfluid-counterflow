@@ -7,9 +7,9 @@
   "noise": 0.01,
   "m": 8,
   "n_mode": "scalar",
-  "n_recovered": 3.45949336760593,
-  "F_maxrel_band": 0.11033739304267318,
-  "F_rmsrel_band": 0.04132131036385873,
+  "n_recovered": 3.4594934976286282,
+  "F_maxrel_band": 0.11033755224947328,
+  "F_rmsrel_band": 0.0413213849115873,
   "F_pass_10pct": false,
   "pinn_F_maxrel_band": 0.07693419731539008,
   "pinn_n_recovered": 3.4113669842511687

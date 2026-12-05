@@ -1,0 +1,6 @@
+inv_p5_noise1_m8_tw300_seed100           lam=1e-02 baseline max= 14.2% rms= 5.2% n=3.363 | PINN max= 13.5%
+inv_p5_noise1_m8_tw300_seed101           lam=1e-02 baseline max=  5.6% rms= 2.6% n=3.418 | PINN max=  8.6%
+inv_p5_noise1_m8_tw300_seed102           lam=1e-02 baseline max=  7.6% rms= 3.3% n=3.403 | PINN max=  9.2%
+inv_p5_noise3_m8_tw300_seed100           lam=1e-02 baseline max=  8.4% rms= 3.5% n=3.328 | PINN max= 16.0%
+inv_p5_noise3_m8_tw300_seed101           lam=1e-02 baseline max= 30.7% rms=11.4% n=3.527 | PINN max= 30.2%
+inv_p5_noise3_m8_tw300_seed102           lam=1e-02 baseline max= 21.6% rms=10.4% n=3.524 | PINN max= 27.8%

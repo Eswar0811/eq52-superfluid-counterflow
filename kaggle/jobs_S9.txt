@@ -1,0 +1,17 @@
+# S9 - K7 (fix guide 6.4): Step 6 PINN on real data with points within one channel diameter of the exit dropped
+# (the 'all points' fits are unchanged by this round's fixes: step6_* never used he2's clamped NIST backend)
+../results/step6_pinn_realcut_n3p4_seed0.json | NIST_TABLE_MIN=1.35 python step6_pinn.py realcut 3.4 0
+../results/step6_pinn_realcut_n3p0_seed0.json | NIST_TABLE_MIN=1.35 python step6_pinn.py realcut 3.0 0
+../results/step6_pinn_realcut_nfree_seed0.json | NIST_TABLE_MIN=1.35 python step6_pinn.py realcut free 0
+../results/step6_pinn_realcut_n3p4_seed1.json | NIST_TABLE_MIN=1.35 python step6_pinn.py realcut 3.4 1
+../results/step6_pinn_realcut_n3p0_seed1.json | NIST_TABLE_MIN=1.35 python step6_pinn.py realcut 3.0 1
+../results/step6_pinn_realcut_nfree_seed1.json | NIST_TABLE_MIN=1.35 python step6_pinn.py realcut free 1
+../results/step6_pinn_realcut_n3p4_seed2.json | NIST_TABLE_MIN=1.35 python step6_pinn.py realcut 3.4 2
+../results/step6_pinn_realcut_n3p0_seed2.json | NIST_TABLE_MIN=1.35 python step6_pinn.py realcut 3.0 2
+../results/step6_pinn_realcut_nfree_seed2.json | NIST_TABLE_MIN=1.35 python step6_pinn.py realcut free 2
+../results/step6_pinn_realcut_n3p4_seed3.json | NIST_TABLE_MIN=1.35 python step6_pinn.py realcut 3.4 3
+../results/step6_pinn_realcut_n3p0_seed3.json | NIST_TABLE_MIN=1.35 python step6_pinn.py realcut 3.0 3
+../results/step6_pinn_realcut_nfree_seed3.json | NIST_TABLE_MIN=1.35 python step6_pinn.py realcut free 3
+../results/step6_pinn_realcut_n3p4_seed4.json | NIST_TABLE_MIN=1.35 python step6_pinn.py realcut 3.4 4
+../results/step6_pinn_realcut_n3p0_seed4.json | NIST_TABLE_MIN=1.35 python step6_pinn.py realcut 3.0 4
+../results/step6_pinn_realcut_nfree_seed4.json | NIST_TABLE_MIN=1.35 python step6_pinn.py realcut free 4

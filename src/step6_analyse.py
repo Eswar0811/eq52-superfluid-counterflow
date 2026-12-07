@@ -19,30 +19,36 @@ RES = os.path.join(s6.HERE, "..", "results")
 FIG = os.path.join(s6.HERE, "..", "figures")
 
 
-def evaluate(T_grid, G_grid, P, truth=None):
+def evaluate(T_grid, G_grid, P, truth=None, n=None):
     Td = s6.data_temperatures(P)
     out = {}
+    ds = s6.data_space(P, lambda T: np.interp(T, T_grid, G_grid), n) if n is not None else {}
     for k, T in Td.items():
         G = np.interp(T, T_grid, G_grid)
         row = dict(dev_vs_nist_mean=float(np.mean(G / s6.G_nist(T) - 1)), dev_vs_nist_max=float(np.max(np.abs(G / s6.G_nist(T) - 1))),
                    dev_vs_dimotakis_mean=float(np.mean(G / s6.G_dimotakis(T) - 1)))
         if truth is not None:
             row["err_vs_truth_max"] = float(np.max(np.abs(G / truth(T) - 1)))
+        if k in ds:
+            row["data_rms_frac"], row["data_max_frac"] = ds[k]["rms_frac"], ds[k]["max_frac"]
         out[k] = row
     return out
 
 
 def main(pinn_dir):
     P = s6.load()
+    Pset = dict(real=P, replay=P, realcut=s6.load(exit_cut=True))
     rows = []
     for f in sorted(glob.glob(f"{pinn_dir}/step6_pinn_*.json")):
         r = json.load(open(f))
-        ev = evaluate(np.array(r["T_grid"]), np.array(r["G_grid"]), P, s6.G_nist if r["dataset"] == "replay" else None)
+        Pd = Pset[r["dataset"]]
+        ev = evaluate(np.array(r["T_grid"]), np.array(r["G_grid"]), Pd, s6.G_nist if r["dataset"] == "replay" else None,
+                      n=r["n"] if r["dataset"] != "replay" else None)
         rows.append(dict(method="PINN", dataset=r["dataset"], n_mode=r["n_mode"], seed=r["seed"], n=r["n"],
                          data_loss=r["final"]["data"], profiles=ev, T_grid=r["T_grid"], G_grid=r["G_grid"]))
     B = json.load(open(f"{RES}/step6_baseline.json"))
     summ = {}
-    for ds in ("real", "replay"):
+    for ds in ("real", "realcut", "replay"):
         for m in ("3.4", "3.0", "free"):
             g = [r for r in rows if r["dataset"] == ds and r["n_mode"] == m]
             if not g:
@@ -52,16 +58,30 @@ def main(pinn_dir):
                             max_abs=float(np.max([r["profiles"][k][key] for r in g])),
                             mean_dev_vs_dimotakis=float(np.mean([r["profiles"][k]["dev_vs_dimotakis_mean"] for r in g])))
                     for k in g[0]["profiles"]}
+            if ds != "replay":   # fix guide 6.2: primary criterion in data space (max misfit / measured rise)
+                for k in prof:
+                    prof[k]["data_rms_frac_mean"] = float(np.mean([r["profiles"][k]["data_rms_frac"] for r in g]))
+                    prof[k]["data_max_frac_max"] = float(np.max([r["profiles"][k]["data_max_frac"] for r in g]))
+                ndata = sum(all(r["profiles"][k]["data_max_frac"] < 0.10 for k in r["profiles"]) for r in g)
+                ratio = [s6.ratio_at_flux(lambda T, r=r: np.interp(T, r["T_grid"], r["G_grid"]), r["n"], Pset[ds]) for r in g]
             npass = sum(all(r["profiles"][k][key] < 0.10 for k in r["profiles"]) for r in g)
             summ[f"PINN_{ds}_n{m}"] = dict(runs=len(g), n_mean=float(np.mean([r["n"] for r in g])), n_std=float(np.std([r["n"] for r in g])),
                                          profiles=prof, pass_10pct=f"{npass}/{len(g)}", criterion=key)
-    json.dump(dict(pinn=summ, baseline=dict(real=B["real"], replay_modes=sorted({r["n_mode"] for r in B["replay"]}))),
+            if ds != "replay":
+                summ[f"PINN_{ds}_n{m}"].update(pass_10pct_data_space=f"{ndata}/{len(g)}",
+                                              ratio_at_qgm_mean=float(np.mean([q["ratio_at_qgm"] for q in ratio])),
+                                              ratio_range_mean=[float(np.mean([q["ratio_range"][i] for q in ratio])) for i in (0, 1)])
+    json.dump(dict(pinn=summ, baseline=dict(real=B["real"], realcut=B.get("realcut"), replay_modes=sorted({r["n_mode"] for r in B["replay"]}))),
               open(f"{RES}/step6_summary.json", "w"), indent=1, default=float)
 
     print(f"{'run':24} | runs | n          | 4_1 (1.30 K)        | 4_2 (1.41 K)        | 4_3 (1.61 K)        | <10%")
     for k, v in summ.items():
         cells = " | ".join(f"{100 * p['mean_dev_vs_nist']:+5.0f}% (|max| {100 * p['max_abs']:4.0f}%)" for p in v["profiles"].values())
         print(f"{k:24} | {v['runs']:4} | {v['n_mean']:.3f}±{v['n_std']:.3f} | {cells} | {v['pass_10pct']}")
+        if "pass_10pct_data_space" in v:
+            print(f"{'':24}   data space rms/max of measured rise: " + " | ".join(
+                f"{kk} {100 * p['data_rms_frac_mean']:.1f}/{100 * p['data_max_frac_max']:.1f}%" for kk, p in v["profiles"].items())
+                  + f" | <10%: {v['pass_10pct_data_space']} | G/G_nist at q_gm {v['ratio_at_qgm_mean']:.3f} (range {v['ratio_range_mean'][0]:.3f}-{v['ratio_range_mean'][1]:.3f})")
 
     # figure: G(T) real-data fits vs references, at q_ref = 1 W/cm^2
     T = np.linspace(1.27, 1.66, 300)

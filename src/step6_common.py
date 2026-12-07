@@ -20,16 +20,22 @@ T_LAMBDA = 2.1768
 SIGMA_MK = {"4_1": 0.064, "4_2": 0.130, "4_3": 0.125}   # scatter about a quadratic (plan section 2)
 BUMP = (-0.40, -0.33)                          # Fig 4.1 local disturbance, excluded in the primary fit
 T_GRID = np.linspace(1.27, 1.66, 4000)         # quadrature grid for the conductivity integral
+D_CM = 0.3175                                  # Model II channel I.D. (1/8 in)
+# Fix guide 6.3: optionally drop points within one channel diameter of the exit (x > -D). Dimotakis puts the
+# vanishing gradient in the free jet outside the channel (x > 0), where no digitised point lies; the cut is a
+# sensitivity check. Selected by load(exit_cut=True) or the dataset name "realcut".
 
 
 # ---------------------------------------------------------------- data
-def load(include_bump=False):
-    """dict profile -> dict(q, x [cm], T [K], sigma [K])"""
+def load(include_bump=False, exit_cut=False):
+    """dict profile -> dict(q, x [cm], T [K], sigma [K]); exit_cut drops points with x > -D_CM"""
     P = {}
     for r in csv.DictReader(open(DATA)):
         p = P.setdefault(r["profile"], dict(q=float(r["q_W_cm2"]), run=int(r["run"]), x=[], T=[]))
         x = float(r["x_cm"])
         if r["profile"] == "4_1" and not include_bump and BUMP[0] <= x <= BUMP[1]:
+            continue
+        if exit_cut and x > -D_CM:
             continue
         p["x"].append(x)
         p["T"].append(float(r["T_K"]))
@@ -147,6 +153,33 @@ def replay(P, T0, seed, n_true=3.4, G_true=G_nist):
         clean = profile(P[k]["x"], T0[k], G_true, P[k]["q"], n_true)
         Q[k] = dict(P[k], T=clean + P[k]["sigma"] * rng.standard_normal(len(clean)))
     return Q
+
+
+def data_space(P, G_fun, n):
+    """Fix guide 6.2 (1): misfit in data space, independent of q_ref. For each profile, predict T(x) with the
+    law (G_fun, n) at that run's measured q, fitting only the bath-end temperature T(0); report rms and max
+    residual as a fraction of the measured temperature rise across the profile."""
+    from scipy.optimize import minimize_scalar
+    out = {}
+    for k in sorted(P):
+        x, T = np.asarray(P[k]["x"]), np.asarray(P[k]["T"])
+        r = lambda T0: profile(x, T0, G_fun, P[k]["q"], n) - T
+        T0 = minimize_scalar(lambda T0: np.sum(r(T0) ** 2), bounds=(T.min() - 0.05, T.min() + 0.01), method="bounded").x
+        e, dT = r(T0), T.max() - T.min()
+        out[k] = dict(T0=float(T0), rms_frac=float(np.sqrt(np.mean(e ** 2)) / dT), max_frac=float(np.max(np.abs(e)) / dT),
+                      dT_meas_mK=float(1e3 * dT))
+    return out
+
+
+def ratio_at_flux(G_fun, n, P):
+    """Fix guide 6.2 (3): r(q) = G_fit(T) q^n / (G_nist(T) q^3) with q in W/cm^2 (q_ref = 1), at the geometric
+    mean of the measured fluxes and its range over the measured span, averaged over each profile's T range."""
+    qs = np.array([P[k]["q"] for k in sorted(P)])
+    qg = float(np.exp(np.mean(np.log(qs))))
+    Tall = np.concatenate([np.linspace(P[k]["T"].min(), P[k]["T"].max(), 60) for k in sorted(P)])
+    base = float(np.mean(G_fun(Tall) / G_nist(Tall)))
+    r = lambda q: base * q ** (n - 3.0)
+    return dict(q_geo_mean=qg, ratio_at_qgm=r(qg), ratio_range=[r(qs.min()), r(qs.max())])
 
 
 def data_temperatures(P, n=60):

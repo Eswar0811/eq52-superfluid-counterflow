@@ -9,7 +9,7 @@ informative but truth-free start); n fixed (3.4 / 3.0) or a trainable scalar (in
 Loss = mean(((theta - obs)/sigma)^2) + w_res mean(r^2) + w_curv mean((logG'')^2),
        r = [dtheta/dxh + (L/0.45) G (q/q_ref)^n] / s_k at collocation points.
 
-usage: python step6_pinn.py <real|replay> <n_mode: 3.4|3.0|free> <seed> [json overrides]
+usage: python step6_pinn.py <real|realcut|replay> <n_mode: 3.4|3.0|free> <seed> [json overrides]
 data:  ../data/dimotakis_1972/model2_profiles.csv (real), ../results/step6_replay_data.json (replay, set = seed)
 out:   ../results/step6_pinn_<dataset>_n<mode>_seed<seed>.json
 """
@@ -32,11 +32,16 @@ BUMP = (-0.40, -0.33)
 CFG = dict(adam_iters=4000, lbfgs_iters=8000, w_res=1e4, w_curv=1e-3, n_col=96, width=48, depth=3)
 
 
-def load_real():
+D_CM = 0.3175   # channel I.D.; "realcut" drops points within one diameter of the exit (fix guide 6.3)
+
+
+def load_real(exit_cut=False):
     P = {}
     for r in csv.DictReader(open(os.path.join(HERE, "..", "data", "dimotakis_1972", "model2_profiles.csv"))):
         x = float(r["x_cm"])
         if r["profile"] == "4_1" and BUMP[0] <= x <= BUMP[1]:
+            continue
+        if exit_cut and x > -D_CM:
             continue
         p = P.setdefault(r["profile"], dict(q=float(r["q_W_cm2"]), sigma=SIGMA_MK[r["profile"]] * 1e-3, x=[], T=[]))
         p["x"].append(x)
@@ -51,7 +56,7 @@ def load_replay(seed):
 
 def run(dataset, n_mode, seed, cfg):
     torch.manual_seed(seed)
-    P = load_real() if dataset == "real" else load_replay(seed)
+    P = load_real(dataset == "realcut") if dataset in ("real", "realcut") else load_replay(seed)
     names = sorted(P)
     K = len(names)
     th0_init, rise, Tmean, Gimpl = [], [], [], []

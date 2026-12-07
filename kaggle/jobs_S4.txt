@@ -1,17 +1,17 @@
 # S4 - Step 5b: n(T) with a DECREASING truth (Sato 2006 trend). EDIT the two config names to the
 # Step 5 linear and spline4 configs used in kaggle/step5_job.py (they must use the function truth).
-../results/inv_LINEAR_CFG_dec_sato_seed0.json | python step5b_decreasing.py LINEAR_CFG 0 dec_sato
-../results/inv_LINEAR_CFG_dec_sato_seed1.json | python step5b_decreasing.py LINEAR_CFG 1 dec_sato
-../results/inv_LINEAR_CFG_dec_sato_seed2.json | python step5b_decreasing.py LINEAR_CFG 2 dec_sato
-../results/inv_LINEAR_CFG_dec_sato_seed3.json | python step5b_decreasing.py LINEAR_CFG 3 dec_sato
-../results/inv_LINEAR_CFG_dec_sato_seed4.json | python step5b_decreasing.py LINEAR_CFG 4 dec_sato
-../results/inv_LINEAR_CFG_dec_mirror_seed0.json | python step5b_decreasing.py LINEAR_CFG 0 dec_mirror
-../results/inv_LINEAR_CFG_dec_mirror_seed1.json | python step5b_decreasing.py LINEAR_CFG 1 dec_mirror
-../results/inv_LINEAR_CFG_dec_mirror_seed2.json | python step5b_decreasing.py LINEAR_CFG 2 dec_mirror
-../results/inv_LINEAR_CFG_dec_mirror_seed3.json | python step5b_decreasing.py LINEAR_CFG 3 dec_mirror
-../results/inv_LINEAR_CFG_dec_mirror_seed4.json | python step5b_decreasing.py LINEAR_CFG 4 dec_mirror
-../results/inv_SPLINE4_CFG_dec_sato_seed0.json | python step5b_decreasing.py SPLINE4_CFG 0 dec_sato
-../results/inv_SPLINE4_CFG_dec_sato_seed1.json | python step5b_decreasing.py SPLINE4_CFG 1 dec_sato
-../results/inv_SPLINE4_CFG_dec_sato_seed2.json | python step5b_decreasing.py SPLINE4_CFG 2 dec_sato
-../results/inv_SPLINE4_CFG_dec_sato_seed3.json | python step5b_decreasing.py SPLINE4_CFG 3 dec_sato
-../results/inv_SPLINE4_CFG_dec_sato_seed4.json | python step5b_decreasing.py SPLINE4_CFG 4 dec_sato
+../results/inv_s5_ramp_linear_dec_sato_seed0.json | python step5b_decreasing.py s5_ramp_linear 0 dec_sato
+../results/inv_s5_ramp_linear_dec_sato_seed1.json | python step5b_decreasing.py s5_ramp_linear 1 dec_sato
+../results/inv_s5_ramp_linear_dec_sato_seed2.json | python step5b_decreasing.py s5_ramp_linear 2 dec_sato
+../results/inv_s5_ramp_linear_dec_sato_seed3.json | python step5b_decreasing.py s5_ramp_linear 3 dec_sato
+../results/inv_s5_ramp_linear_dec_sato_seed4.json | python step5b_decreasing.py s5_ramp_linear 4 dec_sato
+../results/inv_s5_ramp_linear_dec_mirror_seed0.json | python step5b_decreasing.py s5_ramp_linear 0 dec_mirror
+../results/inv_s5_ramp_linear_dec_mirror_seed1.json | python step5b_decreasing.py s5_ramp_linear 1 dec_mirror
+../results/inv_s5_ramp_linear_dec_mirror_seed2.json | python step5b_decreasing.py s5_ramp_linear 2 dec_mirror
+../results/inv_s5_ramp_linear_dec_mirror_seed3.json | python step5b_decreasing.py s5_ramp_linear 3 dec_mirror
+../results/inv_s5_ramp_linear_dec_mirror_seed4.json | python step5b_decreasing.py s5_ramp_linear 4 dec_mirror
+../results/inv_s5_ramp_spline4_dec_sato_seed0.json | python step5b_decreasing.py s5_ramp_spline4 0 dec_sato
+../results/inv_s5_ramp_spline4_dec_sato_seed1.json | python step5b_decreasing.py s5_ramp_spline4 1 dec_sato
+../results/inv_s5_ramp_spline4_dec_sato_seed2.json | python step5b_decreasing.py s5_ramp_spline4 2 dec_sato
+../results/inv_s5_ramp_spline4_dec_sato_seed3.json | python step5b_decreasing.py s5_ramp_spline4 3 dec_sato
+../results/inv_s5_ramp_spline4_dec_sato_seed4.json | python step5b_decreasing.py s5_ramp_spline4 4 dec_sato

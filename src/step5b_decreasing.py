@@ -54,6 +54,8 @@ def main():
             obj[truth] = fn
             registered = True
             print(f"registered truth '{truth}' in inverse.{name}", flush=True)
+    if hasattr(inverse, "TRUTH_LABEL"):                      # the loop above also put fn in TRUTH_LABEL; JSON needs a string
+        inverse.TRUTH_LABEL[truth] = f"{truth}: {TRUTHS[truth][0]} -> {TRUTHS[truth][1]} linear in T"
     th = he2.theta_of_T(np.array([1.7, 1.9, 2.1]))
     print("truth n(T) at 1.7/1.9/2.1 K:", np.round(fn(th), 3), flush=True)
     if registered and "n_true" in inverse.CONFIGS.get(cfg, {}):

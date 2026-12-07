@@ -1,0 +1,16 @@
+# S7b - K8 (guide 3.5): Phase 5 grid, seeds 0-4, tuned weights w_res 1000 w_curv 1e-4; part 2/3
+../results/inv_p5_noise1_m8_tuned_seed0.json | python inverse.py p5_noise1_m8 0 '{"w_res":1000,"w_curv":0.0001}' _tuned
+../results/inv_p5_noise3_m8_tuned_seed0.json | python inverse.py p5_noise3_m8 0 '{"w_res":1000,"w_curv":0.0001}' _tuned
+../results/inv_p5_noise5_m8_tuned_seed0.json | python inverse.py p5_noise5_m8 0 '{"w_res":1000,"w_curv":0.0001}' _tuned
+../results/inv_p5_noise1_m8_tuned_seed1.json | python inverse.py p5_noise1_m8 1 '{"w_res":1000,"w_curv":0.0001}' _tuned
+../results/inv_p5_noise3_m8_tuned_seed1.json | python inverse.py p5_noise3_m8 1 '{"w_res":1000,"w_curv":0.0001}' _tuned
+../results/inv_p5_noise5_m8_tuned_seed1.json | python inverse.py p5_noise5_m8 1 '{"w_res":1000,"w_curv":0.0001}' _tuned
+../results/inv_p5_noise1_m8_tuned_seed2.json | python inverse.py p5_noise1_m8 2 '{"w_res":1000,"w_curv":0.0001}' _tuned
+../results/inv_p5_noise3_m8_tuned_seed2.json | python inverse.py p5_noise3_m8 2 '{"w_res":1000,"w_curv":0.0001}' _tuned
+../results/inv_p5_noise5_m8_tuned_seed2.json | python inverse.py p5_noise5_m8 2 '{"w_res":1000,"w_curv":0.0001}' _tuned
+../results/inv_p5_noise1_m8_tuned_seed3.json | python inverse.py p5_noise1_m8 3 '{"w_res":1000,"w_curv":0.0001}' _tuned
+../results/inv_p5_noise3_m8_tuned_seed3.json | python inverse.py p5_noise3_m8 3 '{"w_res":1000,"w_curv":0.0001}' _tuned
+../results/inv_p5_noise5_m8_tuned_seed3.json | python inverse.py p5_noise5_m8 3 '{"w_res":1000,"w_curv":0.0001}' _tuned
+../results/inv_p5_noise1_m8_tuned_seed4.json | python inverse.py p5_noise1_m8 4 '{"w_res":1000,"w_curv":0.0001}' _tuned
+../results/inv_p5_noise3_m8_tuned_seed4.json | python inverse.py p5_noise3_m8 4 '{"w_res":1000,"w_curv":0.0001}' _tuned
+../results/inv_p5_noise5_m8_tuned_seed4.json | python inverse.py p5_noise5_m8 4 '{"w_res":1000,"w_curv":0.0001}' _tuned

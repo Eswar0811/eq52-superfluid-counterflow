@@ -1,0 +1,14 @@
+# S8a - K9 (guide 3.5): Step 4.3 exponent grid (noisy_grid.py runs) at tuned weights; part 1/4
+../results/inv_p4_full_ntrue2.8_noise1_tuned_seed0.json | python inverse.py p4_full 0 '{"n_true":2.8,"noise":0.01,"w_res":1000,"w_curv":0.0001}' _ntrue2.8_noise1_tuned
+../results/inv_p4_full_ntrue3.6_noise1_tuned_seed0.json | python inverse.py p4_full 0 '{"n_true":3.6,"noise":0.01,"w_res":1000,"w_curv":0.0001}' _ntrue3.6_noise1_tuned
+../results/inv_p4_full_ntrue3.4_noise3_tuned_seed0.json | python inverse.py p4_full 0 '{"n_true":3.4,"noise":0.03,"w_res":1000,"w_curv":0.0001}' _ntrue3.4_noise3_tuned
+../results/inv_p4_full_ntrue3.2_noise1_tuned_seed1.json | python inverse.py p4_full 1 '{"n_true":3.2,"noise":0.01,"w_res":1000,"w_curv":0.0001}' _ntrue3.2_noise1_tuned
+../results/inv_p4_full_ntrue3.0_noise3_tuned_seed1.json | python inverse.py p4_full 1 '{"n_true":3.0,"noise":0.03,"w_res":1000,"w_curv":0.0001}' _ntrue3.0_noise3_tuned
+../results/inv_p4_full_ntrue2.8_noise1_tuned_seed2.json | python inverse.py p4_full 2 '{"n_true":2.8,"noise":0.01,"w_res":1000,"w_curv":0.0001}' _ntrue2.8_noise1_tuned
+../results/inv_p4_full_ntrue3.6_noise1_tuned_seed2.json | python inverse.py p4_full 2 '{"n_true":3.6,"noise":0.01,"w_res":1000,"w_curv":0.0001}' _ntrue3.6_noise1_tuned
+../results/inv_p4_full_ntrue3.4_noise3_tuned_seed2.json | python inverse.py p4_full 2 '{"n_true":3.4,"noise":0.03,"w_res":1000,"w_curv":0.0001}' _ntrue3.4_noise3_tuned
+../results/inv_p4_full_ntrue3.2_noise1_tuned_seed3.json | python inverse.py p4_full 3 '{"n_true":3.2,"noise":0.01,"w_res":1000,"w_curv":0.0001}' _ntrue3.2_noise1_tuned
+../results/inv_p4_full_ntrue3.0_noise3_tuned_seed3.json | python inverse.py p4_full 3 '{"n_true":3.0,"noise":0.03,"w_res":1000,"w_curv":0.0001}' _ntrue3.0_noise3_tuned
+../results/inv_p4_full_ntrue2.8_noise1_tuned_seed4.json | python inverse.py p4_full 4 '{"n_true":2.8,"noise":0.01,"w_res":1000,"w_curv":0.0001}' _ntrue2.8_noise1_tuned
+../results/inv_p4_full_ntrue3.6_noise1_tuned_seed4.json | python inverse.py p4_full 4 '{"n_true":3.6,"noise":0.01,"w_res":1000,"w_curv":0.0001}' _ntrue3.6_noise1_tuned
+../results/inv_p4_full_ntrue3.4_noise3_tuned_seed4.json | python inverse.py p4_full 4 '{"n_true":3.4,"noise":0.03,"w_res":1000,"w_curv":0.0001}' _ntrue3.4_noise3_tuned

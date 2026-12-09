@@ -1,0 +1,9 @@
+# S10 - K6 follow-up (guide sec. 7, PREREG Phase 1 rule): ramp passed on seeds 2 and 4 -> ramp on seeds 0-9
+../results/phase1ramp_ramp_seed0.json | python phase1_ramp.py 0 ramp
+../results/phase1ramp_ramp_seed1.json | python phase1_ramp.py 1 ramp
+../results/phase1ramp_ramp_seed3.json | python phase1_ramp.py 3 ramp
+../results/phase1ramp_ramp_seed5.json | python phase1_ramp.py 5 ramp
+../results/phase1ramp_ramp_seed6.json | python phase1_ramp.py 6 ramp
+../results/phase1ramp_ramp_seed7.json | python phase1_ramp.py 7 ramp
+../results/phase1ramp_ramp_seed8.json | python phase1_ramp.py 8 ramp
+../results/phase1ramp_ramp_seed9.json | python phase1_ramp.py 9 ramp

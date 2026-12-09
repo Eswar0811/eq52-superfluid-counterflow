@@ -1,0 +1,32 @@
+{
+  "config": "s5_ramp_linear",
+  "seed": 0,
+  "props": "correlation",
+  "m": 8,
+  "noise": 0.0,
+  "n_true": "dec_mirror: 3.55 at 1.7 K -> 3.25 at 2.1 K (linear in T)",
+  "n_fixed": null,
+  "w_res": 10.0,
+  "w_curv": 1e-06,
+  "adam_iters": 5000,
+  "lbfgs_iters": 12000,
+  "n_col": 64,
+  "n_hot": 32,
+  "n_loads": 8,
+  "T_top": 2.15,
+  "wd_mode": "sigma",
+  "design": "full",
+  "n_mode": "linear",
+  "n_profiles": 32,
+  "T_coverage_K": [
+    1.7,
+    2.1499999999999995
+  ],
+  "F_maxrel_band": 0.09624844865910896,
+  "F_rmsrel_band": 0.037032833481051776,
+  "F_pass_10pct": true,
+  "n_fun_maxabs_err": 0.02914457502101575,
+  "n_fun_rms_err": 0.014610851532252831,
+  "final_data_loss": 0.00017027158697537016,
+  "final_res_loss": 6.427644370992436e-07
+}

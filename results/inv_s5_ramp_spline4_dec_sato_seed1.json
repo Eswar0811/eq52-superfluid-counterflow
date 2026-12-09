@@ -1,0 +1,32 @@
+{
+  "config": "s5_ramp_spline4",
+  "seed": 1,
+  "props": "correlation",
+  "m": 8,
+  "noise": 0.0,
+  "n_true": "dec_sato: 3.4 at 1.7 K -> 3.3 at 2.1 K (linear in T)",
+  "n_fixed": null,
+  "w_res": 10.0,
+  "w_curv": 1e-06,
+  "adam_iters": 5000,
+  "lbfgs_iters": 12000,
+  "n_col": 64,
+  "n_hot": 32,
+  "n_loads": 8,
+  "T_top": 2.15,
+  "wd_mode": "sigma",
+  "design": "full",
+  "n_mode": "spline4",
+  "n_profiles": 32,
+  "T_coverage_K": [
+    1.7,
+    2.1499999999997503
+  ],
+  "F_maxrel_band": 0.305466300123875,
+  "F_rmsrel_band": 0.0653724855687618,
+  "F_pass_10pct": false,
+  "n_fun_maxabs_err": 0.4462173063435695,
+  "n_fun_rms_err": 0.12014896622196557,
+  "final_data_loss": 0.00016943000521468695,
+  "final_res_loss": 1.1346932245529521e-06
+}

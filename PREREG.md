@@ -32,3 +32,15 @@ steady identifiability, with "classical regression is sufficient for steady data
 ## Step 6 rule
 - Primary comparison is data-space (predicted vs measured temperature differences); criterion unchanged
   (±10 %). The NIST table is used only down to 1.35 K; data below 1.35 K are reported separately.
+
+## Amendment 2026-12-19: outcomes (added after all runs; the rules above are unchanged)
+Transient sweep, 1 % noise, 8 sensors, seeds 0–2 (`results/transient/`, `compare_methods.py`):
+- H1 holds: 4 baths, t_end = 30: n = 3.404 ± 0.013, f max error 8.9 ± 1.3 %.
+- H2 holds: 1 bath, t_end = 30: n = 3.375 ± 0.021.
+- H3 holds where tested: quasi-steady n falls 3.20 -> 2.51 -> 1.24 (1 bath) and 3.34 -> 2.84 -> 1.53
+  (4 baths) as t_end goes 30 -> 10 -> 3; PINN n stays 3.34–3.40. No 4-bath PINN run at t_end = 3.
+- H4 split (1 bath vs PDE-constrained fit): holds at t_end = 30 (f rms 4.3 vs 21.9 %, n error 1.4x,
+  time 0.90x); fails at t_end = 10 (n error 2.3x, time 1.35x, though f rms 8.7 vs 12.9 %).
+- Outcome rule: H1 and H2 true -> the transient result is the headline.
+Phase 1 rule: the ramp passed both failing seeds (2: 1.5e-5, 4: 1.6e-6), so it was adopted and run on
+seeds 0–9: 9/10 pass (seed 0: 1.11e-4, a narrow miss).

@@ -228,14 +228,14 @@ def run_pde(rows, sig, t_end, n_mode, seed, lams=(1e-6, 1e-4, 1e-2)):
     sens = np.rint(rows[:, 0] * m).astype(int)
     folds = [sens % 2 == 0, sens % 2 == 1]
     cv = []
-    for lam in lams:
+    for lam in (lams if len(lams) > 1 else ()):   # one lambda given: nothing to cross-validate
         s = 0.0
         for f in folds:
             r = fit(f, lam, p0)
             pr = predict(r.x)
             s += float((((pr - obs) / sig)[~f] ** 2).sum()) if pr is not None else 1e30
         cv.append(s)
-    lam = float(lams[int(np.argmin(cv))])
+    lam = float(lams[int(np.argmin(cv))]) if cv else float(lams[0])
     best = fit(np.ones(len(rows), bool), lam, p0)
     c, n = unpack(best.x)
     sp = CubicSpline(knots, c, bc_type="natural")

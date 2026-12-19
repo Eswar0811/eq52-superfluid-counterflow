@@ -1,0 +1,20 @@
+{
+  "F_maxrel_band": 0.3423935305543005,
+  "F_rmsrel_band": 0.07529891938123538,
+  "F_pass_10pct": false,
+  "F_maxrel_covered": 0.3423935305543005,
+  "covered_band_K": [
+    1.7,
+    2.1
+  ],
+  "n_recovered": 3.3936716805558587,
+  "method": "pde",
+  "design": "1bath",
+  "t_end": 30.0,
+  "noise": 0.01,
+  "m": 8,
+  "lam": 1.0,
+  "seed": 1,
+  "n_true": 3.4,
+  "time_s": 165.17326831817627
+}

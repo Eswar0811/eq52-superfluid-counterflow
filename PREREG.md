@@ -44,3 +44,9 @@ Transient sweep, 1 % noise, 8 sensors, seeds 0–2 (`results/transient/`, `compa
 - Outcome rule: H1 and H2 true -> the transient result is the headline.
 Phase 1 rule: the ramp passed both failing seeds (2: 1.5e-5, 4: 1.6e-6), so it was adopted and run on
 seeds 0–9: 9/10 pass (seed 0: 1.11e-4, a narrow miss).
+
+## Amendment 2 (2026-12-19): post hoc check of the H4 baseline
+The PDE-constrained fit took the lowest lambda on its grid (1e-6) on all three t_end = 30 seeds, and seed 2
+diverged (f rms 52 %). With lambda tuned on seeds 100-102 (lambda = 0.01, `pde_lambda_check.py`), its f rms on
+seeds 0-2 is 4.6 % (PINN 4.3 %) and its n error 0.022 (PINN 0.028). The H4 outcome at t_end = 30 stands as run, but
+it is not evidence of a PINN advantage. H1, H2 and the outcome rule are unaffected.

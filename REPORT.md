@@ -14,13 +14,13 @@ over seeds 0–4, and "f error" is the max relative error of f(T) over 1.7–2.1
 | Assuming n = 3 biases f by about 50% | 52% f error with n fixed at 3.0 (true 3.4) | §3 |
 | Steady data: the PINN and a penalised classical fit perform about the same under noise; the classical fit wins on clean data | Clean: 0.4% vs 9.2%. Noisy, both tuned on held-out seeds: 6.07% vs 6.19% rms | §4 |
 | One transient sweep per bath identifies f and n; quasi-steady analysis is biased | H1 and H2 hold; quasi-steady n falls to 1.2–2.8 on short sweeps | §5 |
-| PINN vs PDE-constrained classical regression | H4 holds at t_end = 30 s and fails on compute at t_end = 10 s | §5 |
+| PINN vs PDE-constrained classical regression | **No PINN accuracy advantage shown.** At t_end = 30 s the original PDE fit was under-smoothed; with tuned smoothing the two tie (f rms 4.3% vs 4.6%). H4 fails at 10 s | §5 |
 | n(T) is recoverable as a low-order function for rising and falling trends | Linear n(T): 0.010–0.012 rms error for both trends | §6 |
 | Real data: Dimotakis (1972) compared with NIST in data space | Fitted laws reproduce the measured rise within 4.3%; NIST with n = 3 misses by up to 38% | §7 |
-| To our knowledge, no prior PINN has recovered f(T) and n of the Gorter–Mellink law jointly from He II temperature profiles | None found in OpenAlex, arXiv, SciSpace or web searches; the Scopus and Google Scholar checks are **still to do** | §9 |
+| To our knowledge, no prior PINN has recovered f(T) and n of the Gorter–Mellink law jointly from He II temperature profiles (classical joint fits to steady data exist: Sato 2004) | None found in OpenAlex, arXiv, SciSpace or web searches; the Scopus and Google Scholar checks are **still to do** | §9 |
 
 **Claims dropped:** "the PINN is far more robust to noise than classical regression" on steady data (§4 shows it
-is not), and anything that implies general validation against real He II data (§7 covers one data set).
+is not), "the PINN is more accurate than a PDE-constrained fit" on 30 s sweeps (§5), and anything that implies general validation against real He II data (§7 covers one data set).
 
 ## 2. Forward solves (Phases 0–2)
 
@@ -134,10 +134,28 @@ The table uses 1% noise, 8 sensors and 3 seeds per row.
 | 30 s | 4.3% / 21.9% | 0.028 / 0.020 (1.4×) | 3457 / 3823 s (0.90×) |
 | 10 s | 8.7% / 12.9% | 0.039 / 0.017 (2.3×) | 3479 / 2572 s (1.35×) |
 
-At 30 s the PINN is more accurate on f, within 1.5× on n, and no slower, so H4 holds. At 10 s it is still
-better on f, but its n error is 2.3× the PDE fit's and it is 1.35× slower, so H4 fails there.
+As run, the H4 criterion is met at 30 s. At 10 s the PINN is still better on f, but its n error is 2.3× the PDE
+fit's and it is 1.35× slower, so H4 fails there.
 
-Since H1 and H2 hold, the pre-registered rule makes the **transient result the headline** of the paper.
+**The 30 s win does not survive a fairly tuned baseline (post hoc check, `pde_lambda_check.py`).** The PDE fit
+chose its smoothing λ by sensor cross-validation and took the lowest value on its grid (1e-6) for all three seeds.
+One seed then blew up (f rms 52%, against 9% and 4% for the others), which produced most of the 21.9% mean. Tuning
+λ on seeds 100–102, as was done for the steady baseline, selects λ = 0.01. On seeds 0–2:
+
+| 1 bath, t_end = 30 s | f rms | f max | n error |
+|---|---|---|---|
+| PINN | 4.3% | 17.9% | 0.028 |
+| PDE fit, λ by CV (as run) | 21.9% | 92.2% | 0.020 |
+| PDE fit, λ = 0.01 (tuned on seeds 100–102) | 4.6% | 13.6% | 0.022 |
+
+The two methods are therefore comparable in accuracy, and no PINN advantage over PDE-constrained regression is
+claimed. One PDE fit at fixed λ took about 3 minutes on a desktop CPU, against about 58 minutes for the PINN on
+Kaggle. The machines differ and the tuning runs are excluded, so this is not a controlled timing, but it gives no
+support to a PINN compute advantage. The 10 s case was not rerun with tuned λ; its CV choices (1e-4, 1e-4, 1e-2)
+suggest that the PDE fit's 12.9% there may also be pessimistic.
+
+Since H1 and H2 hold, the pre-registered rule makes the **transient result the headline** of the paper. That result
+is about the experiment (one sweep per bath identifies f and n), not about the PINN outperforming other solvers.
 
 ## 6. n(T) as a function of temperature
 
@@ -213,25 +231,32 @@ on the exponent were read in the text.
 
 | Work | Why it matches | What it leaves open |
 |---|---|---|
+| Sato 2004, [10.1063/1.1774782](https://doi.org/10.1063/1.1774782) | **Closest classical joint fit**: least-squares f(T), with the exponent chosen to minimise the deviation (about 3.4) | Steady state only; no transient data |
 | Sato et al. 2006, [10.1063/1.2202439](https://doi.org/10.1063/1.2202439) | Measures the exponent: 3.4 well below T_λ, falling to 3.3 near it | Steady state, direct fit |
-| Sato et al. 2005, [10.1016/b978-008044559-5/50204-0](https://doi.org/10.1016/b978-008044559-5/50204-0) | Obtains the conductivity function using m = 3.4 | Exponent set first, then f |
+| Sato et al. 2005, [10.1016/b978-008044559-5/50204-0](https://doi.org/10.1016/b978-008044559-5/50204-0) | Obtains the conductivity function using m = 3.4 | Steady state; exponent already set |
 | Garceau, Bao & Guo 2021, [10.1016/j.ijheatmasstransfer.2021.121885](https://doi.org/10.1016/j.ijheatmasstransfer.2021.121885) | **Closest in He II**: tunes the exponent to transient data (3.05–3.26, depending on tank pressure) | f(T) taken from tables; one scalar |
 | Zhang et al. 2006, [10.1109/tasc.2005.869682](https://doi.org/10.1109/tasc.2005.869682) | Compares Gorter–Mellink with two-fluid + Vinen models for transients | Forward modelling only |
 | Stoklasa et al. 2024, [10.1088/1757-899x/1301/1/012157](https://doi.org/10.1088/1757-899x/1301/1/012157) | Physics-bounded graph network for the LHC He II heat exchanger | System model, not the transport law |
 | Wang & Ren 2022, [10.1016/j.ijheatmasstransfer.2021.122444](https://doi.org/10.1016/j.ijheatmasstransfer.2021.122444) | Recovers a temperature-dependent conductivity | Ordinary heat conduction, no exponent |
 | Wang, Lai, Prior & Cowen-Breen 2025, [10.1126/science.adp3300](https://doi.org/10.1126/science.adp3300) | **Closest in method**: physics-informed learning of the ice flow law, including a stress exponent | Ice, not He II |
 | N'guessan & Kim 2026, [arXiv:2601.22751](https://arxiv.org/abs/2601.22751) | Trainable power-law exponents with an identifiability proof | Generic problems, no unknown f(T) |
-| Jekic et al. 2025, [arXiv:2509.20191](https://arxiv.org/abs/2509.20191) | A finite-element fit beats PINNs on noisy inverse problems; in line with the absence of a PINN advantage in §4 | Not He II |
+| Jekic et al. 2025, [arXiv:2509.20191](https://arxiv.org/abs/2509.20191) | A finite-element fit beats PINNs on noisy inverse problems; in line with the absence of a PINN advantage in §4 and §5 | Not He II |
+| Zhang, Alla & Karniadakis 2026, [10.1016/j.cma.2026.119472](https://doi.org/10.1016/j.cma.2026.119472) | Compares adjoint inversion and PINNs under matched settings | Not He II |
 
 ### Gap
 
-In the He II work found, either f(T) is supplied and the exponent is tuned, or the exponent is fixed and f(T) is
-extracted. Physics-informed recovery of power-law constitutive equations exists in other fields, such as ice flow.
-No work was found that joins the two: recovering f(T) **and** n (or n(T)) together from He II temperature profiles,
-and stating which experiments make the pair identifiable (§3, §5).
+Joint estimation of f(T) and the exponent is not new in itself: Sato (2004) did it classically from **steady**
+gradient-versus-flux data. Work on **transient** He II data was found to tune the exponent with f(T) taken from
+tables (Garceau et al. 2021) or to run forward models. Physics-informed recovery of power-law constitutive
+equations exists in other fields, such as ice flow.
 
-Not claimed: the first fit of the Gorter–Mellink exponent, the first finding that n differs from 3, the first PINN
-to learn a power-law exponent, or a general PINN advantage over classical methods.
+No work was found that recovers f(T) **and** n together from **transient** He II temperature profiles, by any
+method, or that shows one heater sweep per bath is enough to separate them (§5). No work was found that uses a PINN
+for the joint problem, steady or transient. The contribution is mainly one of experiment design: it holds for the
+PINN and, in the 1-bath design where it was tested, for the classical PDE-constrained fit.
+
+Not claimed: the first fit of the Gorter–Mellink exponent, the first joint fit of f(T) and the exponent,
+the first finding that n differs from 3, the first PINN to learn a power-law exponent, or a general PINN advantage over classical methods.
 
 **Model limit:** Ghini et al. 2022 ([arXiv:2203.04701](https://arxiv.org/abs/2203.04701)) report that a model built
 on the steady Gorter–Mellink and Kapitza expressions does not explain their fast-pulse (sub-millisecond) response.
@@ -243,10 +268,10 @@ The novelty claim stays conditional until the Scopus and Google Scholar checks a
 
 The PINN solves forward He II counterflow accurately, with the Phase 1 hot case fixed by a load ramp on 9 of
 10 seeds. On steady data it identifies f and n jointly from multi-load designs, but a tuned classical fit is
-just as good under noise and much better on clean data. The PINN's distinct result is **transient**: one sweep
-per bath identifies both f and n (H1, H2), where quasi-steady analysis is biased (H3). It matches or beats a
-PDE-constrained fit at t_end = 30 s but not at 10 s (H4). On Dimotakis' measured profiles, fitted laws
-reproduce the data where NIST with n = 3 does not, but n cannot be identified without the exit region.
+just as good under noise and much better on clean data. The distinct result is **transient**: one sweep per bath
+identifies both f and n (H1, H2), where quasi-steady analysis is biased (H3). This is a property of the experiment,
+not of the PINN: a PDE-constrained classical fit with tuned smoothing is equally accurate at t_end = 30 s, and H4
+fails at 10 s. On Dimotakis' measured profiles, fitted laws reproduce the data where NIST with n = 3 does not, but n cannot be identified without the exit region.
 
-**Limitations:** the hot-edge error floor; no noisy steady cell meets the 10% target; H4 fails at short sweeps;
-the real-data check uses one data set; the Scopus and Google Scholar searches are still open.
+**Limitations:** the hot-edge error floor; no noisy steady cell meets the 10% target; no PINN advantage over a tuned
+classical fit was shown; the transient study is synthetic with 3 seeds per case; the real-data check uses one data set; the Scopus and Google Scholar searches are still open.
